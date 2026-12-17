@@ -1,0 +1,10 @@
+{
+  "id": "heart-reader",
+  "name": "Heart Reader",
+  "version": "0.3.3",
+  "minAppVersion": "1.5.0",
+  "description": "Reads your notes aloud with the Kokoro voice model. Works offline after a one-time download per computer.",
+  "author": "Emerald_Ocean",
+  "authorUrl": "https://github.com/TtWang3024",
+  "isDesktopOnly": true
+}

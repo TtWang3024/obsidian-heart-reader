@@ -1,0 +1,270 @@
+/* Status bar item */
+.heart-reader-status {
+  display: none;
+  cursor: pointer;
+}
+
+.heart-reader-status.is-active {
+  display: inline-flex;
+  color: var(--text-accent);
+}
+
+/* Floating player */
+.heart-reader-panel {
+  position: fixed;
+  z-index: 1000;
+  width: 440px;
+  max-width: calc(100vw - 16px);
+  box-sizing: border-box;
+  padding: 0 14px 12px;
+  border: 1px solid var(--background-modifier-border, #d0d0d0);
+  border-radius: 12px;
+  background: var(--background-primary, #ffffff);
+  color: var(--text-normal, #222222);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.22);
+  font-size: 14px;
+  line-height: 1.45;
+  outline: none;
+}
+
+.heart-reader-panel * {
+  box-sizing: border-box;
+}
+
+.heart-reader-panel .hr-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+}
+
+.heart-reader-panel .hr-title {
+  font-weight: 600;
+  color: var(--text-accent, #7b5cd6);
+  white-space: nowrap;
+}
+
+.heart-reader-panel .hr-state {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+  color: var(--text-muted, #777777);
+}
+
+.heart-reader-panel .hr-text {
+  min-height: 92px;
+  padding: 4px 0 10px;
+}
+
+.heart-reader-panel .hr-line.hr-near {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-height: 18px;
+  font-size: 12px;
+  color: var(--text-faint, #a0a0a0);
+  cursor: pointer;
+}
+
+.heart-reader-panel .hr-line.hr-near:hover {
+  color: var(--text-muted, #777777);
+}
+
+.heart-reader-panel .hr-current {
+  margin: 6px 0;
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+.heart-reader-panel .hr-word {
+  padding: 1px 2px;
+  margin: 0 -2px;
+  border-radius: 4px;
+  transition: background-color 80ms linear;
+}
+
+.heart-reader-panel .hr-word.is-done {
+  color: var(--text-muted, #777777);
+}
+
+.heart-reader-panel .hr-word.is-now {
+  background: var(--text-highlight-bg, #ffe066);
+  color: var(--text-normal, #222222);
+}
+
+.heart-reader-panel.is-text-hidden .hr-text {
+  display: none;
+}
+
+.heart-reader-panel .hr-bar {
+  height: 14px;
+  padding: 5px 0;
+  background-clip: content-box;
+  background-color: var(--background-modifier-border, #dddddd);
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.heart-reader-panel .hr-fill {
+  width: 0;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--interactive-accent, #7b5cd6);
+}
+
+.heart-reader-panel .hr-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--text-muted, #777777);
+  font-variant-numeric: tabular-nums;
+}
+
+.heart-reader-panel .hr-controls,
+.heart-reader-panel .hr-challenge {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.heart-reader-panel .hr-group {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.heart-reader-panel .hr-btn,
+.heart-reader-panel .hr-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 28px;
+  min-width: 28px;
+  padding: 0 6px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  box-shadow: none;
+  color: var(--text-muted, #666666);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.heart-reader-panel .hr-btn:hover,
+.heart-reader-panel .hr-chip:hover {
+  background: var(--background-modifier-hover, #eeeeee);
+  color: var(--text-normal, #222222);
+}
+
+.heart-reader-panel .hr-btn.hr-play {
+  width: 34px;
+  height: 34px;
+  border-radius: 17px;
+  background: var(--interactive-accent, #7b5cd6);
+  color: var(--text-on-accent, #ffffff);
+}
+
+.heart-reader-panel .hr-chip {
+  font-variant-numeric: tabular-nums;
+}
+
+.heart-reader-panel .hr-chip.is-on {
+  border-color: var(--interactive-accent, #7b5cd6);
+  color: var(--text-accent, #7b5cd6);
+  font-weight: 600;
+}
+
+.heart-reader-panel .hr-label {
+  font-size: 12px;
+  color: var(--text-muted, #777777);
+  white-space: nowrap;
+}
+
+.heart-reader-panel .hr-more-btn {
+  margin-left: auto;
+}
+
+.heart-reader-panel .hr-challenge {
+  justify-content: flex-start;
+}
+
+.heart-reader-panel .hr-more {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--background-modifier-border, #e0e0e0);
+}
+
+.heart-reader-panel .hr-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.heart-reader-panel .hr-row .hr-label {
+  width: 124px;
+}
+
+.heart-reader-panel .hr-row input[type='range'] {
+  flex: 1;
+  min-width: 0;
+}
+
+.heart-reader-panel .hr-checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+}
+
+.heart-reader-panel .hr-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-muted, #666666);
+  cursor: pointer;
+}
+
+/* Highlight in the note itself: editing view */
+.heart-reader-note-sentence {
+  background-color: rgba(255, 208, 0, 0.16);
+}
+
+.heart-reader-note-word {
+  background-color: rgba(255, 208, 0, 0.5);
+  border-radius: 3px;
+}
+
+/* Highlight in the note itself: reading view */
+::highlight(heart-reader-sentence) {
+  background-color: rgba(255, 208, 0, 0.16);
+}
+
+::highlight(heart-reader-word) {
+  background-color: rgba(255, 208, 0, 0.5);
+}
+
+.heart-reader-panel .hr-hint {
+  margin-bottom: 8px;
+  font-size: 12px;
+  color: var(--text-muted, #777777);
+}
+
+.heart-reader-panel .hr-row input:disabled,
+.heart-reader-panel .hr-check input:disabled {
+  opacity: 0.4;
+}
+
+.heart-reader-panel .hr-whole {
+  height: 24px;
+  border-color: var(--background-modifier-border, #d0d0d0);
+  white-space: nowrap;
+}

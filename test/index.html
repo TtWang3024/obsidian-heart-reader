@@ -1,0 +1,151 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Heart Reader test</title>
+    <link rel="stylesheet" href="../styles.css" />
+    <style>
+      body {
+        font-family: -apple-system, sans-serif;
+        margin: 24px;
+      }
+      textarea {
+        width: 100%;
+        height: 160px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Heart Reader test</h1>
+    <textarea id="src">
+---
+tags: [test]
+---
+# Listening practice
+
+Molecular dynamics, often shortened to **MD**, is a [[Computer simulation|computer simulation]] method for studying how atoms move. The atoms interact for a fixed period of time, giving a view of how the system changes; see e.g. Fig. 2 for [details](https://example.com/details).
+
+> [!note] A callout title
+> This callout text must not be read.
+
+| Column A | Column B |
+| --- | --- |
+| table cell | must not be read |
+
+The energy is $E = mc^2$ in this formula, and the display one is skipped:
+
+$$
+F = ma
+$$
+
+- [[Only a link line]]
+- [A link only](https://example.com)
+- A real list item with `code` and a #tag inside.
+
+```python
+print("never read")
+```
+
+In its most common form, the paths of atoms are found by solving Newton's equations of motion. This is the second paragraph, and it ends here.
+
+中文内容 is skipped here. Finally, a short one. Thanks for listening!
+</textarea>
+    <p><button id="start">Start reading</button></p>
+    <div id="note" style="height: 220px; overflow-y: auto; border: 1px solid #ccc; padding: 0 12px; font-size: 16px; line-height: 1.6"></div>
+    <pre id="log"></pre>
+    <script>
+      // Minimal stand-ins so main.js can load outside Obsidian.
+      window.module = { exports: {} };
+      window.require = () => ({
+        Plugin: class {},
+        PluginSettingTab: class {},
+        Setting: class {},
+        Notice: class {},
+        MarkdownView: class {},
+      });
+    </script>
+    <script src="../main.js"></script>
+    <script>
+      const H = module.exports.internals;
+      const logEl = document.getElementById('log');
+      const log = (s) => {
+        logEl.textContent += s + '\n';
+      };
+
+      // In-memory store standing in for the folder on disk.
+      const memory = new Map();
+      const store = {
+        async get(name) {
+          const b = memory.get(name);
+          return b ? b.slice(0) : null;
+        },
+        async put(name, buffer) {
+          memory.set(name, buffer.slice(0));
+        },
+      };
+
+      const prefs = {
+        speed: 1,
+        fx: { noise: 0, muffle: 0, echo: 0, dropouts: 0, telephone: false },
+        hideText: false,
+        noteHighlight: true,
+        autoScroll: true,
+        mixVoices: false,
+        showMore: false,
+        panelPos: null,
+      };
+      const states = [];
+      const reader = new H.Reader(store, {
+        quality: () => 'auto',
+        onChange: () => {
+          const s = reader.state + (reader.paused ? '(paused)' : '') + '@' + reader.index;
+          if (states[states.length - 1] !== s) states.push(s);
+          panel.render();
+        },
+        onError: (message) => log('ERROR ' + message),
+      });
+      // A stand-in for Obsidian's reading view: the spoken sentences as paragraphs, with filler.
+      const note = document.getElementById('note');
+      const dom = new H.DomHighlighter();
+      const panel = new H.Panel(reader, prefs, {
+        save: () => {},
+        close: () => {
+          reader.stop();
+          panel.hide();
+          dom.clear();
+        },
+        isSelection: () => !!window.fakeSelection,
+        readWhole: () => { window.wholeClicked = true; },
+        tick: () => {
+          const s = reader.sentences[reader.index];
+          if (!s || reader.state === 'idle' || reader.state === 'loading') return;
+          const key = reader.session + ':' + reader.index;
+          const scroll = prefs.autoScroll && key !== window.T.lastKey;
+          window.T.lastKey = key;
+          window.T.found = dom.show(note, key, s.text, reader.wordIndex(), { highlight: prefs.noteHighlight, scroll });
+        },
+      });
+
+      document.getElementById('start').addEventListener('click', () => {
+        const sentences = H.parseForSpeech(document.getElementById('src').value);
+        note.textContent = '';
+        let para = document.createElement('p');
+        for (const s of sentences) {
+          const span = document.createElement(s.text.includes('MD') ? 'strong' : 'span');
+          span.textContent = s.text;
+          para.append(span, ' ');
+          if (s.paragraphEnd) {
+            note.append(para);
+            const filler = document.createElement('p');
+            filler.style.height = '120px';
+            note.append(filler);
+            para = document.createElement('p');
+          }
+        }
+        if (reader.start(sentences)) panel.show();
+      });
+      window.T = { H, reader, panel, prefs, states, memory, dom, note };
+      log('page loaded');
+    </script>
+  </body>
+</html>
